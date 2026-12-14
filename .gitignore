@@ -7,3 +7,5 @@ coverage/
 .DS_Store
 !screenshots/.gitkeep
 node_modules
+# Personal interview preparation — not part of the submission
+INTERVIEW_PREP.md

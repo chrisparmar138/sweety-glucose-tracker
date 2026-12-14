@@ -28,6 +28,7 @@ export default function Dashboard() {
   const [error, setError] = useState('');
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState(null);
+  const [initialSlot, setInitialSlot] = useState(TIME_SLOTS[0]);
   const [deleting, setDeleting] = useState(null);
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState('');
@@ -72,7 +73,7 @@ export default function Dashboard() {
           <h1 className="text-2xl font-bold text-[#0f2a3d]">Welcome, {user?.name?.split(' ')[0]}</h1>
           <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500"><CalendarDays size={15} /> {formatDate(today)}</p>
         </div>
-        <button className="btn-primary" onClick={() => { setEditing(null); setFormOpen(true); }}><Plus size={17} /> Add Reading</button>
+        <button className="btn-primary" onClick={() => { setEditing(null); setInitialSlot(TIME_SLOTS[0]); setFormOpen(true); }}><Plus size={17} /> Add Reading</button>
       </div>
 
       {error && <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{error}</p>}
@@ -97,7 +98,7 @@ export default function Dashboard() {
                   <div key={slot} className={`rounded-xl border p-4 ${found ? 'border-teal-200 bg-teal-50/50' : 'border-dashed border-slate-300 bg-slate-50'}`}>
                     <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{slot}</p>
                     {found ? <p className="mt-2 text-xl font-bold text-[#0f2a3d]">{found.glucoseValue} <span className="text-sm font-medium text-slate-500">mg/dL</span></p>
-                      : <><p className="mt-2 text-slate-400">Not recorded</p><button className="mt-2 text-sm font-semibold text-teal-700 hover:underline" onClick={() => { setEditing(null); setFormOpen(true); }}>Add now</button></>}
+                      : <><p className="mt-2 text-slate-400">Not recorded</p><button className="mt-2 text-sm font-semibold text-teal-700 hover:underline" onClick={() => { setEditing(null); setInitialSlot(slot); setFormOpen(true); }}>Add now</button></>}
                   </div>
                 );
               })}
@@ -128,7 +129,7 @@ export default function Dashboard() {
         </>
       )}
 
-      <ReadingFormModal open={formOpen} reading={editing} onClose={() => setFormOpen(false)}
+      <ReadingFormModal open={formOpen} reading={editing} initialSlot={initialSlot} onClose={() => setFormOpen(false)}
         onSaved={async (msg) => { setToast(msg); await load(); }} />
       <ConfirmModal open={Boolean(deleting)} message={deleting ? `Delete ${deleting.glucoseValue} mg/dL (${deleting.timeSlot}) on ${formatDate(deleting.readingDate)}?` : ''} onConfirm={confirmDelete} onCancel={() => setDeleting(null)} busy={busy} />
       <Toast message={toast} />

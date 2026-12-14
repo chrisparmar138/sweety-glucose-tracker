@@ -4,7 +4,7 @@ import { TIME_SLOTS, todayStr } from '../utils/timeSlots.js';
 import { validateReading } from '../utils/validation.js';
 import { readingsApi, apiErrorMessage } from '../services/api.js';
 
-export default function ReadingFormModal({ open, reading, onClose, onSaved }) {
+export default function ReadingFormModal({ open, reading, initialSlot, onClose, onSaved }) {
   const isEdit = Boolean(reading);
   const [form, setForm] = useState({ readingDate: todayStr(), timeSlot: TIME_SLOTS[0], glucoseValue: '' });
   const [errors, setErrors] = useState({});
@@ -17,10 +17,10 @@ export default function ReadingFormModal({ open, reading, onClose, onSaved }) {
         readingDate: reading.readingDate,
         timeSlot: reading.timeSlot,
         glucoseValue: String(reading.glucoseValue),
-      } : { readingDate: todayStr(), timeSlot: TIME_SLOTS[0], glucoseValue: '' });
+      } : { readingDate: todayStr(), timeSlot: TIME_SLOTS.includes(initialSlot) ? initialSlot : TIME_SLOTS[0], glucoseValue: '' });
       setErrors({}); setServerError('');
     }
-  }, [open, reading]);
+  }, [open, reading, initialSlot]);
 
   if (!open) return null;
 
