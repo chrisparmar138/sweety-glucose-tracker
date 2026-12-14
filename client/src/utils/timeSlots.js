@@ -6,11 +6,8 @@ export const TIME_SLOTS = [
 ];
 
 export function todayStr() {
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
+  // UTC calendar date, matching the server's future-date rule.
+  return new Date().toISOString().slice(0, 10);
 }
 
 export function formatDate(dateStr) {
