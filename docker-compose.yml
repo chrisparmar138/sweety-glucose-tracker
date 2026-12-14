@@ -1,7 +1,6 @@
 services:
   db:
     image: postgres:16-alpine
-    container_name: sweety-db
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
@@ -22,7 +21,6 @@ services:
     build:
       context: ./server
       dockerfile: Dockerfile
-    container_name: sweety-server
     restart: unless-stopped
     depends_on:
       db:
@@ -41,7 +39,6 @@ services:
     build:
       context: ./client
       dockerfile: Dockerfile
-    container_name: sweety-client
     restart: unless-stopped
     depends_on:
       - server
