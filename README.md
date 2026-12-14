@@ -18,6 +18,10 @@ A full-stack web application where diabetes patients record up to four blood glu
 |---|---|
 | ![Readings](screenshots/readings.png) | ![Reports](screenshots/reports.png) |
 
+| Validation error |
+|---|
+| ![Validation error](screenshots/validation-error.png) |
+
 ## Features
 
 - Registration, login, logout, and sessions that survive page refresh (JWT in an httpOnly cookie)
@@ -272,3 +276,7 @@ The same rules run on the frontend (instant feedback) and the backend (authorita
 - ✅ Docker Compose (database-only by default; full app with `--profile app`)
 - ✅ Frontend tests with React Testing Library
 - ⏭️ Redis / BullMQ / doctor role — intentionally left as documented future work
+
+## Author
+
+Developed by **Chris Parmar**.
