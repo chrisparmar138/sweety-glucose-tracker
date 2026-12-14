@@ -47,7 +47,7 @@ export default function Register() {
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-700 text-white"><Droplets size={24} /></span>
           <span className="text-2xl font-bold text-[#0f2a3d]">Sweety</span>
         </div>
-        <form onSubmit={handleSubmit} className="card p-6 sm:p-8">
+        <form onSubmit={handleSubmit} noValidate className="card p-6 sm:p-8">
           <h1 className="text-xl font-bold text-[#0f2a3d]">Create your account</h1>
           <p className="mt-1 text-sm text-slate-500">Start recording and reviewing your daily glucose readings.</p>
           {serverError && <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{serverError}</p>}
