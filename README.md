@@ -61,7 +61,7 @@ Express API ── auth middleware (verifies JWT cookie) ──► controllers �
 ## Folder structure
 
 ```
-sweety/
+sweety-glucose-tracker/
 ├── client/                      # React frontend (Vite)
 │   ├── src/
 │   │   ├── components/          # ProtectedRoute, modals, tables, toast
@@ -117,25 +117,30 @@ One user has many readings; every reading belongs to exactly one user.
 - Node.js 18+ and npm
 - PostgreSQL 16 (or Docker — the easiest option, see below)
 
-## Quick start with Docker (database only)
+## Clone the repository
 
 ```bash
-cd sweety
-docker compose up -d db          # PostgreSQL on localhost:5432, schema auto-applied
+git clone https://github.com/chrisparmar138/sweety-glucose-tracker.git
+cd sweety-glucose-tracker
 ```
 
-To run the **entire app** in Docker instead:
+Choose either the full Docker setup or the local setup below. Start each from the repository root.
+
+## Quick start with Docker (full app)
 
 ```bash
 docker compose --profile app up -d --build
-# client → http://localhost:5173   server → http://localhost:5000/api/health
+docker compose --profile app exec -T server npm run seed
 ```
+
+Open http://localhost:5173 and sign in with `demo@sweety.com` and `Demo@1234`. Check the API at http://localhost:5000/api/health.
 
 ## Local setup (without Docker for the app)
 
 ```bash
-# 1. Database (Docker) — or create sweety_db yourself and run server/database/schema.sql
-docker compose up -d db
+# 1. Start PostgreSQL on port 5432. Compose applies the schema on a fresh volume.
+# If using a local PostgreSQL instance, create sweety_db and run server/database/schema.sql instead.
+docker compose up -d --wait db
 
 # 2. Backend
 cd server
@@ -144,7 +149,7 @@ npm install
 npm run seed                     # demo user + 20 sample readings (safe to re-run)
 npm run dev                      # http://localhost:5000
 
-# 3. Frontend (new terminal)
+# 3. Frontend (new terminal at the repository root)
 cd client
 npm install
 npm run dev                      # http://localhost:5173
@@ -161,23 +166,27 @@ Client: no variable is needed locally (Vite proxies `/api` to `localhost:5000`);
 
 ## Automated tests
 
-Backend tests use a **separate** database (`sweety_test_db`) and truncate it before each test — real data is never touched.
+The backend tests clear the readings and users tables before each test. **Use a dedicated test database** and keep `DATABASE_URL_TEST` separate from `DATABASE_URL`.
+
+Run these commands from the repository root with Node.js and npm installed on the host. They assume the Compose database is running with its default credentials and port. If you use a local PostgreSQL instance, create `sweety_test_db` there and adjust the test connection string.
 
 ```bash
-# one-time: create the test database, then run
-docker exec sweety-db psql -U postgres -c "CREATE DATABASE sweety_test_db;"
+# Run once for a fresh Compose database
+docker compose exec -T db psql -U postgres -d postgres -c "CREATE DATABASE sweety_test_db;"
 
 cd server
+npm install
 NODE_ENV=test \
 DATABASE_URL_TEST=postgres://postgres:postgres@localhost:5432/sweety_test_db \
 JWT_SECRET=test-secret \
 npm test            # 24 tests: auth, readings/validation, reports
 
 cd ../client
-npm test            # 7 tests: validation rules + ReadingsTable rendering
+npm install
+npm test            # 8 tests covering validation, the readings table and dashboard slot selection
 ```
 
-**Current results: 24/24 backend tests passing, 7/7 frontend tests passing.**
+The suite includes **32 tests** across the backend (24) and frontend (8).
 
 ## API documentation
 
